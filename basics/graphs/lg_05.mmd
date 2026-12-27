@@ -1,0 +1,32 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	clean_text(clean_text)
+	classify(classify)
+	find_patient_id(find_patient_id)
+	appointments(appointments)
+	billing(billing)
+	lab_reports(lab_reports)
+	general(general)
+	ask_patient_id(ask_patient_id)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> clean_text;
+	classify --> find_patient_id;
+	clean_text --> classify;
+	find_patient_id -.-> appointments;
+	find_patient_id -.-> ask_patient_id;
+	find_patient_id -.-> billing;
+	find_patient_id -.-> general;
+	find_patient_id -.-> lab_reports;
+	appointments --> __end__;
+	ask_patient_id --> __end__;
+	billing --> __end__;
+	general --> __end__;
+	lab_reports --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

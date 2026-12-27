@@ -1,0 +1,17 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	agent(agent)
+	run_tools(run_tools)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> agent;
+	agent -. &nbsp;done&nbsp; .-> __end__;
+	agent -. &nbsp;tools&nbsp; .-> run_tools;
+	run_tools --> agent;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

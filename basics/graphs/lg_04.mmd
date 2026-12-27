@@ -1,0 +1,20 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	try_slot(try_slot)
+	confirm(confirm)
+	no_slot(no_slot)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> try_slot;
+	try_slot -. &nbsp;free&nbsp; .-> confirm;
+	try_slot -. &nbsp;give_up&nbsp; .-> no_slot;
+	confirm --> __end__;
+	no_slot --> __end__;
+	try_slot -. &nbsp;busy&nbsp; .-> try_slot;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
